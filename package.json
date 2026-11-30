@@ -19,12 +19,12 @@
     },
     "devDependencies": {
         "@astrojs/starlight": "^0.43.2",
-        "@biomejs/biome": "^2.5.14",
-        "@types/node": "^26.6.3",
+        "@biomejs/biome": "^2.6.9",
+        "@types/node": "^26.6.11",
         "astro": "^7.4.13",
-        "knip": "^6.38.0",
+        "knip": "^6.48.0",
         "typescript": "^7.0.2",
-        "vitest": "^5.0.2"
+        "vitest": "^5.1.2"
     },
     "engines": {
         "node": ">= 24.0.0",

@@ -9,7 +9,7 @@
     },
     "dependencies": {
         "@astrojs/starlight": "^0.43.2",
-        "@nu-appdev/northwestern-starlight-theme": "^1.6.3",
+        "@nu-appdev/northwestern-starlight-theme": "^1.9.0",
         "@nu-appdev/starlight-agent-docs": "workspace:*",
         "astro": "^7.4.13"
     }
