@@ -94,6 +94,8 @@ jobs:
             astro: "7"
           - starlight: "0.42"
             astro: "7"
+          - starlight: "0.43"
+            astro: "7"
 
     steps:
       - name: Checkout Repository
