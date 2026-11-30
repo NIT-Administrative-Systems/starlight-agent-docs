@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -8,6 +8,26 @@ import { build, dev } from "astro";
 import { parseHtml, readPage } from "../../packages/starlight-agent-docs/src/convert.ts";
 
 const root = fileURLToPath(new URL("../fixtures/site/", import.meta.url));
+
+// Returns the `@layer` blocks around the first built rule that mentions the selector.
+async function cascadeLayers(outDir: string, selector: string): Promise<string[]> {
+    const assets = join(outDir, "_astro");
+    for (const name of (await readdir(assets)).filter((file) => file.endsWith(".css"))) {
+        const css = await readFile(join(assets, name), "utf8");
+        const index = css.indexOf(selector);
+        if (index === -1) continue;
+        const preludes: string[] = [];
+        let start = 0;
+        for (let position = 0; position < index; position++) {
+            const character = css[position];
+            if (character === "{") preludes.push(css.slice(start, position).trim());
+            if (character === "}") preludes.pop();
+            if (character === "{" || character === "}" || character === ";") start = position + 1;
+        }
+        return preludes.filter((prelude) => prelude.startsWith("@layer"));
+    }
+    throw new Error(`No built stylesheet contains ${selector}`);
+}
 
 test("static exports support base paths and both Astro output formats", async () => {
     const directory = await mkdtemp(join(tmpdir(), "starlight-agent-docs-"));
@@ -25,6 +45,8 @@ test("static exports support base paths and both Astro output formats", async ()
             assert.ok(html.includes(`href="${path}"`));
             assert.ok(html.includes("data-original-edit-link"));
             assert.ok(html.includes("data-agent-docs-link"));
+            // Unlayered, Astro's attribute-scoped selector would outrank Starlight's print:hidden utility.
+            assert.deepEqual(await cascadeLayers(outDir, ".agent-docs-links"), ["@layer starlight.core"]);
             assert.ok(html.includes('name="fixture-metadata"'));
             assert.ok(html.includes('rel="describedby" href="/docs/llms.txt"'));
             const markdown = await readFile(join(outDir, path.slice("/docs/".length)), "utf8");

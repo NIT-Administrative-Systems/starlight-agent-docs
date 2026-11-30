@@ -1,6 +1,6 @@
 {
     "name": "@nu-appdev/starlight-agent-docs",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "description": "A Starlight plugin that publishes Markdown versions of every page and an llms.txt index",
     "license": "MIT",
     "repository": {
@@ -54,12 +54,12 @@
         "unified": "^11.0.5"
     },
     "peerDependencies": {
-        "@astrojs/starlight": "^0.41.0 || ^0.42.0",
+        "@astrojs/starlight": "^0.41.0 || ^0.42.0 || ^0.43.0",
         "astro": "^7.0.0"
     },
     "devDependencies": {
-        "@astrojs/starlight": "^0.42.4",
+        "@astrojs/starlight": "^0.43.2",
         "@types/hast": "^3.0.5",
-        "astro": "^7.3.5"
+        "astro": "^7.4.13"
     }
 }
