@@ -17,7 +17,7 @@ All notable changes to this package are documented here. The format follows
 
 ### Changed
 
-- Updated the development dependencies, including Starlight 0.43.2 and Astro 7.4.13, and the GitHub Actions, including `actions/upload-pages-artifact` v5 and `actions/deploy-pages` v5.
+- Updated the development dependencies, including Starlight 0.43.2 and Astro 7.4.13, the documentation site to `@nu-appdev/northwestern-starlight-theme` 1.10.0, and the GitHub Actions, including `actions/upload-pages-artifact` v5 and `actions/deploy-pages` v5.
 
 ## [v1.0.1] - 2026-10-02
 

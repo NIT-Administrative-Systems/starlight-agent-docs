@@ -4,6 +4,8 @@ packages:
   - "tests/fixtures/*"
 # 3 days, in minutes
 minimumReleaseAge: 4320
+minimumReleaseAgeExclude:
+  - "@nu-appdev/*"
 allowBuilds:
   esbuild: false
 ignoredOptionalDependencies:
