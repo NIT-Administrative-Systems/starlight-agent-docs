@@ -8,9 +8,9 @@
         "preview": "astro preview"
     },
     "dependencies": {
-        "@astrojs/starlight": "^0.42.4",
+        "@astrojs/starlight": "^0.43.2",
         "@nu-appdev/northwestern-starlight-theme": "^1.6.3",
         "@nu-appdev/starlight-agent-docs": "workspace:*",
-        "astro": "^7.3.5"
+        "astro": "^7.4.13"
     }
 }
